@@ -1,16 +1,18 @@
-name: Reminder Cron
+name: Order Payment Reminders
 
 on:
   schedule:
-    - cron: "0 * * * *"   # runs every hour
-  workflow_dispatch:       # allow manual run
+    - cron: "0 * * * *"     # Run every hour
+  workflow_dispatch:        # Allow manual run
 
 jobs:
-  run-reminder:
+  run-reminders:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Call Supabase Function
+      - name: Call Supabase Edge Function
         run: |
-          curl -X POST "https://taoppoazfeqhjvyyjnqy.supabase.co/functions/v1/reminder-check" \
-               -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON }}" \
-               -H "apikey: ${{ secrets.SUPABASE_ANON }}" 
+          curl -X POST \
+            -H "apikey: ${{ secrets.SUPABASE_ANON }}" \
+            -H "Content-Type: application/json" \
+            https://taoppoazfeqhjvyyjnqy.supabase.co/functions/v1/reminder-check
